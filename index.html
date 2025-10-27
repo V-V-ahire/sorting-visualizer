@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorting Visualizer (Pro)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1 class="title"> Sorting Visualizer</h1>
+
+    <!-- Input Section -->
+    <div class="input-section">
+      <input id="arrayInput" type="text" placeholder="Enter numbers (e.g. 5,3,8,1)" />
+      <button id="generateBtn">🎲 Generate Random Array</button>
+    </div>
+
+    <!-- Array Size -->
+    <div class="size-control">
+      <label>Array Size:</label>
+      <input type="range" id="arraySize" min="5" max="50" value="20" />
+      <span id="sizeValue">20</span>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <select id="algoSelect">
+        <option value="bubble">Bubble Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="insertion">Insertion Sort</option>
+        <option value="merge">Merge Sort</option>
+        <option value="quick">Quick Sort</option>
+      </select>
+
+      <div class="speed-options">
+        <span>Speed:</span>
+        <button id="slowBtn" class="speed-btn active">🐢 Slow</button>
+        <button id="fastBtn" class="speed-btn">⚡ Fast</button>
+      </div>
+
+      <div class="action-buttons">
+        <button id="startBtn">▶️ Start</button>
+        <button id="pauseBtn" disabled>⏸ Pause</button>
+        <button id="restartBtn">🔁 Restart</button>
+      </div>
+    </div>
+
+    <!-- Bars container -->
+    <div id="barsContainer"></div>
+
+    <!-- Floating Dashboard -->
+    <div class="floating-dashboard">
+      <div><b>Status:</b> <span id="statusText">Waiting...</span></div>
+      <div><b>Comparisons:</b> <span id="compareCount">0</span></div>
+      <div><b>Swaps:</b> <span id="swapCount">0</span></div>
+    </div>
+
+    <!-- Info Card -->
+    <div class="info-card">
+      <h2 id="algoTitle">Bubble Sort</h2>
+      <p id="algoDesc">Compares adjacent bars and swaps them if needed. After each pass, the largest goes to the end.</p>
+      <p><b>🕒 Time Complexity:</b> <span id="timeComp">O(n²)</span></p>
+      <p><b>💾 Space Complexity:</b> <span id="spaceComp">O(1)</span></p>
+    </div>
+  </div>
+
+  <!-- Warning Popup -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <p>⚠️ Please enter numbers or generate a random array first!</p>
+      <button id="popupClose">OK</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
